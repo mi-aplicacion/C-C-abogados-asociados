@@ -156,8 +156,25 @@
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--text);
-      margin: 8px 0 20px;
+      margin: 8px 0 6px;
       letter-spacing: 0.03em;
+    }
+
+    .email-line {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .email-line a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .email-line a:hover {
+      border-bottom-color: var(--text);
     }
 
     .btn-group {
@@ -535,10 +552,16 @@
     <div class="contact-box">
       <h2><strong>Contacto Directo</strong></h2>
       <div class="phone" id="ui-phone-text">+56 9 7546 0051</div>
+      <div class="email-line">
+        <a id="ui-email-link" href="mailto:Catalanc@asociadoscycabogados.com">Catalanc@asociadoscycabogados.com</a>
+      </div>
 
       <div class="btn-group">
         <a id="btn-direct-wa" class="btn-sober" href="#" target="_blank" rel="noopener noreferrer">
           Contactar por WhatsApp
+        </a>
+        <a id="btn-direct-mail" class="btn-sober secondary" href="mailto:Catalanc@asociadoscycabogados.com">
+          Enviar Correo
         </a>
         <a id="btn-fb-page" class="btn-sober secondary" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">
           Visitar Facebook
@@ -603,6 +626,10 @@
         <input type="text" id="ed-phone" />
       </div>
       <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input type="email" id="ed-email" />
+      </div>
+      <div class="form-group">
         <label>Enlace de página o perfil de Facebook</label>
         <input type="url" id="ed-fb" placeholder="https://www.facebook.com/..." />
       </div>
@@ -630,6 +657,7 @@
       lawyer: "Constanza C. — Abogada",
       phoneDisplay: "+56 9 7546 0051",
       phoneRaw: "56975460051",
+      email: "Catalanc@asociadoscycabogados.com",
       fbUrl: "https://www.facebook.com",
       faqs: [
         {
@@ -661,7 +689,7 @@
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          return JSON.parse(saved);
+          return Object.assign({}, DEFAULT_CONFIG, JSON.parse(saved));
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
@@ -684,6 +712,17 @@
       document.getElementById("ui-lawyer").textContent = appConfig.lawyer;
       document.getElementById("ui-phone-text").textContent = formatPhoneDisplay(appConfig.phoneRaw);
       document.getElementById("ui-footer").textContent = `${appConfig.brand} · Constanza C.`;
+
+      const emailVal = (appConfig.email || DEFAULT_CONFIG.email).trim();
+      const emailLink = document.getElementById("ui-email-link");
+      const mailBtn = document.getElementById("btn-direct-mail");
+      if (emailLink) {
+        emailLink.textContent = emailVal;
+        emailLink.href = `mailto:${emailVal}`;
+      }
+      if (mailBtn) {
+        mailBtn.href = `mailto:${emailVal}`;
+      }
 
       const cleanPhone = (appConfig.phoneRaw || "56975460051").replace(/\D/g, "");
       const waMsg = encodeURIComponent("Hola Constanza, quisiera realizar una consulta legal.");
@@ -769,6 +808,7 @@
       document.getElementById("ed-brand").value = appConfig.brand;
       document.getElementById("ed-lawyer").value = appConfig.lawyer;
       document.getElementById("ed-phone").value = appConfig.phoneRaw;
+      document.getElementById("ed-email").value = appConfig.email || DEFAULT_CONFIG.email;
       document.getElementById("ed-fb").value = appConfig.fbUrl || "";
 
       const list = document.getElementById("faqEditorList");
@@ -830,6 +870,7 @@
         lawyer: document.getElementById("ed-lawyer").value.trim() || DEFAULT_CONFIG.lawyer,
         phoneDisplay: formatPhoneDisplay(rawPhone),
         phoneRaw: rawPhone,
+        email: document.getElementById("ed-email").value.trim() || DEFAULT_CONFIG.email,
         fbUrl: document.getElementById("ed-fb").value.trim() || "https://www.facebook.com",
         faqs: newFaqs.length > 0 ? newFaqs : DEFAULT_CONFIG.faqs
       };
@@ -870,4 +911,3 @@
   </script>
 </body>
 </html>
-
