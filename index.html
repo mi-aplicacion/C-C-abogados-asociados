@@ -53,20 +53,35 @@
       object-fit: contain;
     }
 
+    .hero-main-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-top: 8px;
+    }
+
     .brand-sub {
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--accent);
-      margin-top: 4px;
+      margin-top: 10px;
+    }
+
+    .hero-desc {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 12px;
     }
 
     .lawyer-name {
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 1rem;
+      font-weight: 600;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 12px;
     }
 
     section {
@@ -75,9 +90,9 @@
     }
 
     h2 {
-      font-size: 1.2rem;
-      font-weight: normal;
-      letter-spacing: 0.04em;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       color: var(--text);
       margin-bottom: 18px;
     }
@@ -97,10 +112,10 @@
 
     .card h3 {
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 700;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .card p {
@@ -125,6 +140,11 @@
       border-bottom: none;
     }
 
+    .lead-bold {
+      font-weight: 700;
+      color: var(--text);
+    }
+
     /* Contacto y botones sobrios */
     .contact-box {
       padding-top: 34px;
@@ -134,6 +154,7 @@
 
     .phone {
       font-size: 1.15rem;
+      font-weight: 700;
       color: var(--text);
       margin: 8px 0 20px;
       letter-spacing: 0.03em;
@@ -188,6 +209,7 @@
 
     .share-label {
       font-size: 0.82rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--muted);
@@ -265,7 +287,7 @@
 
     .bot-header-title {
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
     }
 
@@ -346,7 +368,7 @@
       font-size: 0.8rem;
       color: var(--accent);
       text-decoration: underline;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* Modal Editor */
@@ -378,6 +400,7 @@
 
     .modal-panel h3 {
       font-size: 1.1rem;
+      font-weight: 700;
       margin-bottom: 14px;
       color: var(--text);
       border-bottom: 1px solid var(--border);
@@ -391,7 +414,7 @@
     .form-group label {
       display: block;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 4px;
     }
@@ -459,42 +482,58 @@
   <div class="container">
     <header>
       <img src="fotologo.png" alt="fotologo.png"/>
-      <div class="brand-sub" id="ui-sub">Estudio Jurídico y Contable</div>
+      <h1 class="hero-main-title"><strong>Tu tranquilidad legal en manos de especialistas.</strong></h1>
+      <div class="brand-sub" id="ui-sub"><strong>Asesoría experta para personas y empresas en Derecho Civil, Laboral, Familia y Tributario.</strong></div>
+      <p class="hero-desc">Sabemos que enfrentar un proceso legal o tomar decisiones empresariales puede generar incertidumbre. Por eso, en CYC abogados ponemos a tu disposición un equipo de abogados especializados en cada área del derecho, listos para entregarte claridad, estrategia y una defensa sólida. No creemos en las soluciones genéricas: analizamos tu caso en profundidad para diseñar el camino más seguro y eficiente.</p>
       <div class="lawyer-name" id="ui-lawyer">Constanza C. — Abogada</div>
     </header>
 
     <section>
-      <h2>Áreas de Trabajo</h2>
+      <h2><strong>¿Cómo podemos ayudarte?</strong></h2>
+      <ul class="list-clean">
+        <li><strong class="lead-bold">Empresas y Negocios:</strong> Blindaje legal, gobierno corporativo y asesoría continua para operar con total seguridad.</li>
+        <li><strong class="lead-bold">Área Tributaria:</strong> Optimización y defensa tributaria para personas y sociedades.</li>
+        <li><strong class="lead-bold">Área Laboral:</strong> Asesoría integral para empleadores y trabajadores.</li>
+        <li><strong class="lead-bold">Área Civil y Familia:</strong> Resguardo de tus bienes, contratos y bienestar familiar con total discreción y compromiso.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><strong>Áreas de Trabajo</strong></h2>
       <div class="grid">
         <div class="card">
-          <h3>Derecho de Familia</h3>
-          <p>Orientación y representación legal en materias familiares.</p>
+          <h3><strong>Derecho de familia</strong></h3>
+          <p><strong class="lead-bold">Orientación y asesoría mediación</strong> — Regulación Alimentos- relación directa y regular y cuidado personal. Rebaja- Aumento y Cese derecho de alimentos. Divorcio mutuo acuerdo- unilateral – culposo. Entre otras materias.</p>
         </div>
         <div class="card">
-          <h3>Derecho Laboral</h3>
-          <p>Asesoría en relaciones laborales, contratos y procedimientos.</p>
+          <h3><strong>Derecho Civil</strong></h3>
+          <p><strong class="lead-bold">Responsabilidad civil contractual- extracontractual</strong> — Indemnización de perjuicios. Juicio de partición. Derecho inmobiliario. Redacción y revisión de contratos. Redacción de escrituras publicas. Redacción contratos. Prescripción. Herencias testadas e intestadas. Reorganización y liquidación persona natural.</p>
         </div>
         <div class="card">
-          <h3>Derecho Civil</h3>
-          <p>Gestión de contratos, obligaciones y asuntos patrimoniales.</p>
+          <h3><strong>Derecho Laboral</strong></h3>
+          <p><strong class="lead-bold">Asesoría dirección del trabajo y acompañamiento</strong> — Procedimiento de tutela laboral. Procedimiento ordinario en sede laboral. Cobranza previsional.</p>
         </div>
         <div class="card">
-          <h3>Derecho Tributario</h3>
-          <p>Acompañamiento normativo y cumplimiento tributario.</p>
+          <h3><strong>Derecho Tributario</strong></h3>
+          <p><strong class="lead-bold">Creación empresas</strong> — Juicios tributarios. Liquidación y reorganización Persona jurídica. Patentes y permisos municipales. Procedimientos ante Tesorería General de la Republica y SII.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Empresas e Instituciones</h2>
+      <h2><strong>Asesorías empresas</strong></h2>
       <ul class="list-clean">
-        <li>Servicio legal y contable para empresas</li>
-        <li>Capacitaciones personalizadas para empresas e instituciones</li>
+        <li><strong class="lead-bold">Plan mensual área contable y legal</strong></li>
+        <li><strong class="lead-bold">Capacitaciones trabajadores</strong></li>
+        <li><strong class="lead-bold">Contratos- anexos y finiquitos</strong></li>
+        <li><strong class="lead-bold">Actualización normativa para empresas y trabajadores</strong></li>
+        <li><strong class="lead-bold">Contabilidad</strong></li>
+        <li><strong class="lead-bold">Registro de marca INAPI</strong></li>
       </ul>
     </section>
 
     <div class="contact-box">
-      <h2>Contacto Directo</h2>
+      <h2><strong>Contacto Directo</strong></h2>
       <div class="phone" id="ui-phone-text">+56 9 7546 0051</div>
 
       <div class="btn-group">
@@ -587,31 +626,31 @@
   <script id="app-data-script">
     const DEFAULT_CONFIG = {
       brand: "C&C ABOGADOS ASOCIADOS",
-      sub: "Estudio Jurídico y Contable",
+      sub: "Asesoría experta para personas y empresas en Derecho Civil, Laboral, Familia y Tributario.",
       lawyer: "Constanza C. — Abogada",
       phoneDisplay: "+56 9 7546 0051",
       phoneRaw: "56975460051",
       fbUrl: "https://www.facebook.com",
       faqs: [
         {
-          q: "Consultas sobre Derecho de Familia",
-          a: "Brindamos asesoría y representación en pensión de alimentos, relación directa y regular, cuidado personal y divorcios."
+          q: "Consultas sobre Derecho de familia",
+          a: "Orientación y asesoría mediación. Regulación Alimentos- relación directa y regular y cuidado personal. Rebaja- Aumento y Cese derecho de alimentos. Divorcio mutuo acuerdo- unilateral – culposo. Entre otras materias."
         },
         {
-          q: "Asesoría en Derecho Laboral",
-          a: "Atendemos despidos injustificados, autodespidos, cálculo de finiquitos, tutela laboral y redacción de contratos."
+          q: "Asesoría en Derecho Civil",
+          a: "Responsabilidad civil contractual- extracontractual. Indemnización de perjuicios. Juicio de partición. Derecho inmobiliario. Redacción y revisión de contratos. Redacción de escrituras publicas. Redacción contratos. Prescripción. Herencias testadas e intestadas. Reorganización y liquidación persona natural."
         },
         {
-          q: "Trámites de Derecho Civil y Tributario",
-          a: "Gestionamos contratos civiles, arrendamientos, posesiones efectivas, cobros y cumplimiento normativo tributario."
+          q: "Trámites de Derecho Laboral",
+          a: "Asesoría dirección del trabajo y acompañamiento. Procedimiento de tutela laboral. Procedimiento ordinario en sede laboral. Cobranza previsional."
         },
         {
-          q: "Servicio legal y contable para empresas",
-          a: "Ofrecemos planes mensuales de respaldo jurídico y contable para pymes y empresas, además de capacitaciones a medida."
+          q: "Trámites de Derecho Tributario",
+          a: "Creación empresas. Juicios tributarios. Liquidación y reorganización Persona jurídica. Patentes y permisos municipales. Procedimientos ante Tesorería General de la Republica y SII."
         },
         {
-          q: "¿Cómo agendar una atención?",
-          a: "Puedes escribirnos directamente por WhatsApp indicando brevemente tu caso y coordinaremos una hora de atención."
+          q: "Asesorías empresas",
+          a: "plan mensual área contable y legal, capacitaciones trabajadores, contratos- anexos y finiquitos, actualización normativa para empresas y trabajadores, contabilidad y Registro de marca INAPI."
         }
       ]
     };
@@ -644,7 +683,7 @@
       document.getElementById("ui-sub").textContent = appConfig.sub;
       document.getElementById("ui-lawyer").textContent = appConfig.lawyer;
       document.getElementById("ui-phone-text").textContent = formatPhoneDisplay(appConfig.phoneRaw);
-      document.getElementById("ui-footer").textContent = `${appConfig.brand} · ${appConfig.lawyer}`;
+      document.getElementById("ui-footer").textContent = `${appConfig.brand} · Constanza C.`;
 
       const cleanPhone = (appConfig.phoneRaw || "56975460051").replace(/\D/g, "");
       const waMsg = encodeURIComponent("Hola Constanza, quisiera realizar una consulta legal.");
