@@ -145,6 +145,102 @@
       color: var(--text);
     }
 
+    /* Comentarios en sección de servicios */
+    .service-comments-wrap {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .service-comments-wrap h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .review-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .review-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .review-score {
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .review-form-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+    }
+
+    .review-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .review-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cfd3da;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .review-feedback {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      display: none;
+    }
+
     /* Contacto y botones sobrios */
     .contact-box {
       padding-top: 34px;
@@ -547,6 +643,43 @@
         <li><strong class="lead-bold">Contabilidad</strong></li>
         <li><strong class="lead-bold">Registro de marca INAPI</strong></li>
       </ul>
+
+      <div class="service-comments-wrap">
+        <h3>Comentarios sobre nuestra atención y servicios</h3>
+        <div class="reviews-list" id="reviewsList"></div>
+
+        <div class="review-form-box">
+          <form id="reviewForm" onsubmit="submitReview(event)">
+            <div class="review-form-row">
+              <div class="form-group">
+                <label for="rev-name">Nombre</label>
+                <input type="text" id="rev-name" required placeholder="Ej: Camila R." maxlength="60" />
+              </div>
+              <div class="form-group">
+                <label for="rev-rating">Calificación de atención (1 = muy malo, 10 = muy bueno)</label>
+                <select id="rev-rating">
+                  <option value="10">10 / 10 — Muy bueno</option>
+                  <option value="9">9 / 10</option>
+                  <option value="8">8 / 10</option>
+                  <option value="7">7 / 10</option>
+                  <option value="6">6 / 10</option>
+                  <option value="5">5 / 10</option>
+                  <option value="4">4 / 10</option>
+                  <option value="3">3 / 10</option>
+                  <option value="2">2 / 10</option>
+                  <option value="1">1 / 10 — Muy malo</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rev-comment">Comentario sobre la atención o servicio</label>
+              <textarea id="rev-comment" required placeholder="Escribe tu comentario aquí..." maxlength="500"></textarea>
+            </div>
+            <button type="submit" class="btn-sober" id="btnSubmitReview">Publicar comentario</button>
+            <div class="review-feedback" id="reviewFeedback">Comentario guardado.</div>
+          </form>
+        </div>
+      </div>
     </section>
 
     <div class="contact-box">
@@ -633,6 +766,10 @@
         <label>Enlace de página o perfil de Facebook</label>
         <input type="url" id="ed-fb" placeholder="https://www.facebook.com/..." />
       </div>
+      <div class="form-group">
+        <label>URL de comentarios públicos (Google Apps Script /exec)</label>
+        <input type="url" id="ed-reviews-url" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
 
       <h3 style="margin-top: 20px;">Preguntas y Respuestas del Bot</h3>
       <div id="faqEditorList"></div>
@@ -659,6 +796,7 @@
       phoneRaw: "56975460051",
       email: "Catalanc@asociadoscycabogados.com",
       fbUrl: "https://www.facebook.com",
+      reviewsEndpoint: "https://script.google.com/macros/s/AKfycbxn03XX04-KU3SU-AmwETuxDyyYGPBerWRbRlRuAohyiez7iJwqrVpaILIR7Oxh-TMTmA/exec",
       faqs: [
         {
           q: "Consultas sobre Derecho de familia",
@@ -680,16 +818,34 @@
           q: "Asesorías empresas",
           a: "plan mensual área contable y legal, capacitaciones trabajadores, contratos- anexos y finiquitos, actualización normativa para empresas y trabajadores, contabilidad y Registro de marca INAPI."
         }
-      ]
+      ],
+      reviews: []
     };
 
     const STORAGE_KEY = "cc_abogados_config_v1";
+
+    function getActiveEndpoint() {
+      const val = (appConfig.reviewsEndpoint || "").trim();
+      if (!val || val === "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") return "";
+      return val;
+    }
 
     function loadConfig() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          return Object.assign({}, DEFAULT_CONFIG, JSON.parse(saved));
+          const parsed = JSON.parse(saved);
+          const merged = Object.assign({}, DEFAULT_CONFIG, parsed, {
+            reviews: Array.isArray(parsed.reviews) ? parsed.reviews : []
+          });
+          if (
+            (!parsed.reviewsEndpoint || parsed.reviewsEndpoint === "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") &&
+            DEFAULT_CONFIG.reviewsEndpoint &&
+            DEFAULT_CONFIG.reviewsEndpoint !== "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT"
+          ) {
+            merged.reviewsEndpoint = DEFAULT_CONFIG.reviewsEndpoint;
+          }
+          return merged;
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
@@ -703,6 +859,131 @@
         return `+56 9 ${clean.slice(3, 7)} ${clean.slice(7)}`;
       }
       return raw ? `+${clean}` : "+56 9 7546 0051";
+    }
+
+    function getRatingLabel(score) {
+      if (score === 1) return "1 / 10 — Muy malo";
+      if (score === 10) return "10 / 10 — Muy bueno";
+      return `${score} / 10`;
+    }
+
+    function paintReviews(items) {
+      const list = document.getElementById("reviewsList");
+      if (!list) return;
+      list.innerHTML = "";
+      (items || []).forEach((rev) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const scoreNum = Math.min(10, Math.max(1, Number(rev.rating) || 10));
+
+        const header = document.createElement("div");
+        header.className = "review-header";
+
+        const author = document.createElement("span");
+        author.className = "review-author";
+        author.textContent = rev.name;
+
+        const meta = document.createElement("span");
+        meta.className = "review-meta";
+        meta.textContent = rev.date || "";
+
+        header.appendChild(author);
+        header.appendChild(meta);
+
+        const scoreEl = document.createElement("div");
+        scoreEl.className = "review-score";
+        scoreEl.textContent = `Calificación: ${getRatingLabel(scoreNum)}`;
+
+        const text = document.createElement("p");
+        text.className = "review-text";
+        text.textContent = rev.comment;
+
+        card.appendChild(header);
+        card.appendChild(scoreEl);
+        card.appendChild(text);
+        list.appendChild(card);
+      });
+    }
+
+    async function renderReviews() {
+      const endpoint = getActiveEndpoint();
+      paintReviews(appConfig.reviews || []);
+
+      if (!endpoint) return;
+
+      try {
+        const res = await fetch(endpoint, { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.reviews)) {
+          appConfig.reviews = data.reviews;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+          } catch (e) {}
+          paintReviews(appConfig.reviews);
+        }
+      } catch (e) {}
+    }
+
+    async function submitReview(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("rev-name");
+      const ratingInput = document.getElementById("rev-rating");
+      const commentInput = document.getElementById("rev-comment");
+      const submitBtn = document.getElementById("btnSubmitReview");
+
+      const name = nameInput.value.trim();
+      const comment = commentInput.value.trim();
+      if (!name || !comment) return;
+
+      const today = new Date().toLocaleDateString("es-CL", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+
+      const newReview = {
+        name: name,
+        rating: Number(ratingInput.value) || 10,
+        comment: comment,
+        date: today
+      };
+
+      if (!Array.isArray(appConfig.reviews)) {
+        appConfig.reviews = [];
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+
+      appConfig.reviews.unshift(newReview);
+      paintReviews(appConfig.reviews);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+      } catch (e) {}
+
+      const endpoint = getActiveEndpoint();
+      if (endpoint) {
+        try {
+          await fetch(endpoint, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(newReview)
+          });
+          await new Promise((r) => setTimeout(r, 700));
+          await renderReviews();
+        } catch (e) {}
+      }
+
+      document.getElementById("reviewForm").reset();
+      if (submitBtn) submitBtn.disabled = false;
+
+      const fb = document.getElementById("reviewFeedback");
+      fb.style.display = "block";
+      setTimeout(() => {
+        fb.style.display = "none";
+      }, 3500);
     }
 
     function renderApp() {
@@ -732,6 +1013,7 @@
       fbBtn.href = appConfig.fbUrl && appConfig.fbUrl.trim() !== "" ? appConfig.fbUrl : "https://www.facebook.com";
 
       renderBotOptions();
+      renderReviews();
     }
 
     function renderBotOptions() {
@@ -810,6 +1092,7 @@
       document.getElementById("ed-phone").value = appConfig.phoneRaw;
       document.getElementById("ed-email").value = appConfig.email || DEFAULT_CONFIG.email;
       document.getElementById("ed-fb").value = appConfig.fbUrl || "";
+      document.getElementById("ed-reviews-url").value = getActiveEndpoint();
 
       const list = document.getElementById("faqEditorList");
       list.innerHTML = "";
@@ -863,6 +1146,7 @@
       });
 
       const rawPhone = document.getElementById("ed-phone").value.replace(/\D/g, "") || "56975460051";
+      const epVal = document.getElementById("ed-reviews-url").value.trim();
 
       return {
         brand: document.getElementById("ed-brand").value.trim() || DEFAULT_CONFIG.brand,
@@ -872,7 +1156,9 @@
         phoneRaw: rawPhone,
         email: document.getElementById("ed-email").value.trim() || DEFAULT_CONFIG.email,
         fbUrl: document.getElementById("ed-fb").value.trim() || "https://www.facebook.com",
-        faqs: newFaqs.length > 0 ? newFaqs : DEFAULT_CONFIG.faqs
+        reviewsEndpoint: epVal === "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT" ? "" : epVal,
+        faqs: newFaqs.length > 0 ? newFaqs : DEFAULT_CONFIG.faqs,
+        reviews: appConfig.reviews || []
       };
     }
 
@@ -911,3 +1197,4 @@
   </script>
 </body>
 </html>
+
